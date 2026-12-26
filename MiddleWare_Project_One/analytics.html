@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>User-Agent Analytics</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h2>User-Agent Analytics</h2>
+  <canvas id="uaChart" width="700" height="350"></canvas>
+
+  <script>
+    async function loadChart() {
+      const res = await fetch("/analytics/user-agents");
+      const data = await res.json();
+
+      new Chart(document.getElementById("uaChart"), {
+        type: "bar",
+        data: {
+          labels: Object.keys(data),
+          datasets: [{
+            label: "Requests Count",
+            data: Object.values(data)
+          }]
+        },
+        options: {
+          scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+        }
+      });
+    }
+    loadChart();
+  </script>
+</body>
+</html>

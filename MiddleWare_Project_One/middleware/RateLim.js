@@ -8,12 +8,21 @@ class TokenBucket{
     allow(cost=1){
         const now=Date.now();
         const elapsed=(now-this.last)/1000;
-        const token=Math.min(this.cap,this.token+elapsed*rate);
+        const token=Math.min(this.cap,this.token+elapsed*this.rate);
         this.last=now;
         if(this.token>=cost){
-            return true;
-        }
-        return false;}}
+           this.tokens=-cost
+           return{
+            allowed:true,
+            remaining: Math.floor(this.tokens),
+            retryAfterSec: 0};}
+        const missing=cost-this.tokens;
+        return{
+            allowed:false,
+            remaining:0,
+            retryAfterSec: Math.max(1, Math.ceil(missing / this.rate))
+        };
+    }}
 class LeakyBucket{
     constructor(cap,leakRate){
         this.cap=cap;
@@ -28,6 +37,7 @@ class LeakyBucket{
     leak(){
         if(this.queue.length===0) return;
         const currReq=this.queue.shift();}}
+  
 class Fixed_Window_Counter{
     constructor(windowSize,reqLim){
         this.windowSize=windowSize;
