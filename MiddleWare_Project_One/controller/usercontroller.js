@@ -1,6 +1,6 @@
 const path=require("path");
-const {logs}=require("/middleware/UserAgentTracker");
-const Cat=["Postman","Thunder Client","Chrome Browser","Edge Browser","Curl","Other"];
+const {logs}=require("../middleware/UserAgentTracker");
+const CATEGORIES=["Postman","Thunder Client","Chrome Browser","Edge Browser","Curl","Other"];
 function getAgentAnalytics(req,res){
    const count=Object.fromEntries(CATEGORIES.map((c)=>[c,0]));
    for (const item of logs){
@@ -13,6 +13,6 @@ function getAgentAnalytics(req,res){
    res.json(count);
 }
 function getAnalyticsPage(req,res){
-    res.sendFile(path.join(__dirname,"..","public","analytics.html"));
+    res.sendFile(path.join(__dirname,"..","analytics.html"));
 }
-module.exports = { getUserAgentAnalytics, getAnalyticsPage };
+module.exports = { getAgentAnalytics, getAnalyticsPage };

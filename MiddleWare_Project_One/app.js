@@ -1,10 +1,8 @@
 const express=require("express");
 const app=express();
-const {TrackAgent}=require("/middleware/userAgentTracker");
-const analyticsRoute=require("/Routes/UserRoute");
+const {TrackAgent}=require("./middleware/UserAgentTracker");
+const analyticsRoute=require("./Route/UserRoute");
 
-
-app.use(express.json());
 app.use(TrackAgent);
 app.use("/analytics",analyticsRoute);
 

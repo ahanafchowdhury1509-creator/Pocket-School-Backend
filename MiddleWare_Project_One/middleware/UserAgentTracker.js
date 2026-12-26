@@ -3,10 +3,10 @@ logs=[]
 function classify(ua=""){
       const ag=String(ua).toLowerCase();
       if (ag.includes("edge/") || ag.includes("edg/")) return "edge browser";
-      if(ag.includes("postmanruntime")) return "postman";
+      if(ag.includes("postmanruntime")) return "Postman";
       if(ag.includes("thunder client")) return "Thunder Client";
-      if(ag.includes("chrome/")) return "chrome browser";
-      if(ag.includes("curl/")) return "curl"
+      if(ag.includes("chrome/")) return "Chrome Browser";
+      if(ag.includes("curl/")) return "Curl"
       return "other";
 }
 function TrackAgent(req,res,next){
