@@ -20,6 +20,7 @@
   "homepage": "https://github.com/ahanafchowdhury1509-creator/Pocket-School-Backend#readme",
   "dependencies": {
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
     "joi": "^18.3.2"
   }
 }
