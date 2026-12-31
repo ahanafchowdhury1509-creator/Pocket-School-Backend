@@ -2,8 +2,9 @@
   "name": "pocket-school-backend",
   "version": "1.0.0",
   "description": "",
-  "main": "As1.js",
+  "main": "MiddleWare_Project_One/app.js",
   "scripts": {
+    "start": "node MiddleWare_Project_One/app.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
